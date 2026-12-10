@@ -49,8 +49,14 @@
 #include <GLES2/gl2ext.h>
 
 #include "common/dynamic_library.h"
+#if __has_include("common/frontend/emu_window.h")
 #include "common/frontend/emu_window.h"
 #include "common/frontend/graphics_context.h"
+#else
+// Hokkaido (and older Eden) keep these in core/frontend
+#include "core/frontend/emu_window.h"
+#include "core/frontend/graphics_context.h"
+#endif
 #include "common/fs/fs.h"
 #include "common/fs/path_util.h"
 #include "common/logging.h"
