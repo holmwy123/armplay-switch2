@@ -35,6 +35,13 @@ jobs:
           cp hk/src/android/app/src/main/jni/CMakeLists.txt out/hk-jni-CMakeLists.txt 2>/dev/null || true
           (cd hk && grep -rIl "nx2\|NX2\|Switch 2\|ns2" src --include=*.cpp --include=*.h | head -300) > out/hk-nx2-files.txt
           (cd hk && git ls-files | wc -l; ls src/core/file_sys src/core/loader 2>/dev/null) > out/hk-core-ls.txt
+          # frame generation (lsfg): where it lives and how it is wired
+          for r in hk eden; do
+            (cd $r && grep -rIl -i "lsfg" . --include=*.cpp --include=*.h --include=*.txt --include=*.cmake --include=*.kt --include=*.json --include=*.md 2>/dev/null | grep -v "^./.git/" | head -80) > out/$r-lsfg-files.txt
+          done
+          (cd hk && git submodule status 2>/dev/null; cat .gitmodules 2>/dev/null; grep -n -i "lsfg" CMakeLists.txt src/CMakeLists.txt cpmfile.json externals/CMakeLists.txt 2>/dev/null) > out/hk-lsfg-cmake.txt
+          for f in $(cd hk && grep -rIl -i "lsfg" src --include=*.cpp --include=*.h | head -12); do mkdir -p out/lsfg/$(dirname $f); cp hk/$f out/lsfg/$f; done
+          (cd hk && ls externals; ls externals/lsfg* 2>/dev/null | head -50) > out/hk-externals.txt
           # which of ArmPlay's Eden patches still apply to this source
           cd hk
           sed "s/sys.exit(f'apply_patch/print(f'NOT FOUND: apply_patch/" ../eden-repo/armplay/apply_patch.py > ../patch_all.py
