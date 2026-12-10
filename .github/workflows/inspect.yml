@@ -51,6 +51,9 @@ jobs:
           grep -c "NOT FOUND" out/patch-dryrun.txt || true
           for f in src/core/file_sys/patch_manager.cpp src/core/file_sys/romfs_factory.cpp src/core/loader/nca.cpp src/core/loader/nsp.cpp src/core/loader/xci.cpp src/common/settings.h; do for r in hk lichii eden; do [ -f $r/$f ] && cp $r/$f out/$r-$(basename $f); done; done
           (cd hk && git diff --stat | tail -30) > out/patch-diffstat.txt
+          # which of the core's own #includes exist in Hokkaido, and where the missing ones moved to
+          for f in eden-repo/armplay/libretro/eden_libretro.cpp eden-repo/armplay/libretro/armplay_sink.h; do grep -h '^#include "' $f; done | sed 's/#include "\(.*\)"/\1/' | sort -u > inc.txt
+          while read i; do if [ -f hk/src/$i ] || [ -f hk/src/armplay_libretro/$i ]; then echo "OK $i"; else echo "MISSING $i -> $(cd hk/src && find . -name "$(basename $i)" | head -3 | tr '\n' ' ')"; fi; done < inc.txt > out/include-check.txt || true
       - name: Push result to branch inspect-out
         run: |
           git config user.name "armplay-ci"; git config user.email "ci@armplay"
