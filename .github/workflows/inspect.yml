@@ -1,0 +1,53 @@
+name: Inspect Switch 2 emulator source (no build, no release)
+
+# Clones Hokkaido, dry-runs ArmPlay's Eden patches against it and copies its notes and key files to the branch "inspect-out" so they can be read.
+on:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/inspect.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone
+        run: |
+          git clone --depth 1 https://github.com/holmwy123/armplay-eden eden-repo
+          git clone --depth 1 https://github.com/pavelgajdo/Hokkaido hk
+          git clone --depth 1 --branch nx2 https://github.com/zortos293/Lichii lichii || git clone --depth 1 https://github.com/zortos293/Lichii lichii
+          git clone --depth 1 https://git.eden-emu.dev/eden-emu/eden.git eden || true
+      - name: Collect
+        run: |
+          mkdir -p out
+          (cd hk && git log -1 --format='%H %ci %s'; git branch -a; du -sh .; du -sh src externals 2>/dev/null) > out/hk-info.txt
+          (cd lichii && git log -1 --format='%H %ci %s'; git branch -a) > out/lichii-info.txt 2>&1 || true
+          (cd eden && git log -1 --format='%H %ci %s') > out/eden-info.txt 2>&1 || true
+          for f in README.md NX2_NOTES.md NX2_GPU_THREAD_SPLIT.md AGENTS.md CONTRIBUTING.md LICENSE.txt; do [ -f hk/$f ] && cp hk/$f out/hk-$f; done
+          head -400 hk/CHANGELOG.md > out/hk-CHANGELOG-head.md 2>/dev/null || true
+          (cd hk && find . -path ./.git -prune -o -path ./externals -prune -o -type d -print | awk -F/ 'NF<=4' | sort) > out/hk-dirs.txt
+          (cd hk && ls src src/android src/android/app src/android/app/src/main 2>/dev/null) > out/hk-ls.txt
+          cp hk/.github/workflows/android.yml out/hk-android.yml 2>/dev/null || true
+          cp hk/src/android/app/src/main/jni/CMakeLists.txt out/hk-jni-CMakeLists.txt 2>/dev/null || true
+          (cd hk && grep -rIl "nx2\|NX2\|Switch 2\|ns2" src --include=*.cpp --include=*.h | head -300) > out/hk-nx2-files.txt
+          (cd hk && git ls-files | wc -l; ls src/core/file_sys src/core/loader 2>/dev/null) > out/hk-core-ls.txt
+          # which of ArmPlay's Eden patches still apply to this source
+          cd hk
+          sed "s/sys.exit(f'apply_patch/print(f'NOT FOUND: apply_patch/" ../eden-repo/armplay/apply_patch.py > ../patch_all.py
+          python3 ../patch_all.py ../eden-repo > ../out/patch-dryrun.txt 2>&1 || true
+          cd ..
+          grep -c "NOT FOUND" out/patch-dryrun.txt || true
+          for f in src/core/file_sys/patch_manager.cpp src/core/file_sys/romfs_factory.cpp src/core/loader/nca.cpp src/core/loader/nsp.cpp src/core/loader/xci.cpp src/common/settings.h; do for r in hk lichii eden; do [ -f $r/$f ] && cp $r/$f out/$r-$(basename $f); done; done
+          (cd hk && git diff --stat | tail -30) > out/patch-diffstat.txt
+      - name: Push result to branch inspect-out
+        run: |
+          git config user.name "armplay-ci"; git config user.email "ci@armplay"
+          git checkout -q --orphan inspect-out
+          git rm -rfq . >/dev/null 2>&1 || true
+          find . -maxdepth 1 ! -name .git ! -name out ! -name . -exec rm -rf {} +
+          cp -r out/* . && rm -rf out
+          git add -A && git commit -qm "Inspection output" && git push -f origin inspect-out
