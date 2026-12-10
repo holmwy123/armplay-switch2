@@ -23,6 +23,7 @@ jobs:
           git clone --depth 1 https://git.eden-emu.dev/eden-emu/eden.git eden || true
       - name: Collect
         run: |
+          set +e +o pipefail
           mkdir -p out
           (cd hk && git log -1 --format='%H %ci %s'; git branch -a; du -sh .; du -sh src externals 2>/dev/null) > out/hk-info.txt
           (cd lichii && git log -1 --format='%H %ci %s'; git branch -a) > out/lichii-info.txt 2>&1 || true
