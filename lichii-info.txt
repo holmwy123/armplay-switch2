@@ -1,0 +1,3 @@
+4c0e80cc9aa08c643a92ddb6eb5ec3df748049df 2026-12-10 23:54:35 +0100 nextendo: disable Nextendo Network and stage What's New release notes (#3377)
+* nx2
+  remotes/origin/nx2

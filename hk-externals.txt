@@ -1,0 +1,14 @@
+CMakeLists.txt
+FidelityFX-FSR
+FidelityFX-SDK
+bc_decoder
+cmake-modules
+demangle
+ffmpeg
+getopt
+glad
+libusb
+nx_tzdb
+renderdoc
+stb
+tz

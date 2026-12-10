@@ -1,0 +1,8 @@
+ src/CMakeLists.txt                             |  4 +++-
+ src/audio_core/sink/sink_details.cpp           |  9 +++++++++
+ src/input_common/drivers/virtual_gamepad.h     | 16 ++++++++++++++++
+ src/input_common/main.cpp                      | 20 ++++++++++----------
+ src/video_core/buffer_cache/buffer_cache.h     |  9 +++++++++
+ src/video_core/texture_cache/texture_cache.h   | 10 ++++++++++
+ src/video_core/vulkan_common/vulkan_device.cpp |  6 ++++++
+ 7 files changed, 63 insertions(+), 11 deletions(-)

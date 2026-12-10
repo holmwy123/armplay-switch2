@@ -1,0 +1,32 @@
+OK armplay_sink.h
+OK audio_core/sink/sink.h
+OK audio_core/sink/sink_stream.h
+OK common/dynamic_library.h
+MISSING common/frontend/emu_window.h -> ./core/frontend/emu_window.h ./android/app/src/main/jni/emu_window/emu_window.h 
+MISSING common/frontend/graphics_context.h -> ./core/frontend/graphics_context.h 
+OK common/fs/fs.h
+OK common/fs/path_util.h
+OK common/logging.h
+OK common/settings.h
+OK core/core.h
+OK core/cpu_manager.h
+OK core/crypto/key_manager.h
+OK core/file_sys/content_archive.h
+OK core/file_sys/registered_cache.h
+OK core/file_sys/vfs/vfs_real.h
+OK core/hle/service/am/am_types.h
+OK core/hle/service/am/applet_manager.h
+OK core/hle/service/am/frontend/applets.h
+OK core/hle/service/filesystem/filesystem.h
+OK core/loader/loader.h
+OK core/perf_stats.h
+OK hid_core/hid_core.h
+OK input_common/drivers/touch_screen.h
+OK input_common/drivers/virtual_gamepad.h
+OK input_common/main.h
+OK libretro.h
+OK network/network.h
+OK video_core/gpu.h
+OK video_core/rasterizer_interface.h
+OK video_core/renderer_base.h
+OK video_core/vulkan_common/vma.h
