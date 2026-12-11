@@ -14,6 +14,7 @@
 #include <string_view>
 #include <vector>
 
+#include "core/core.h"
 #include "audio_core/sink/sink.h"
 #include "audio_core/sink/sink_stream.h"
 
@@ -24,7 +25,7 @@ extern std::unique_ptr<Sink> (*g_armplay_sink)(std::string_view);
 
 class ArmPlaySinkStream final : public SinkStream {
 public:
-    ArmPlaySinkStream(Host& host, StreamType type_, u32 system_channels_) : SinkStream{host, type_} {
+    ArmPlaySinkStream(Core::System& host, StreamType type_, u32 system_channels_) : SinkStream{host, type_} {
         system_channels = system_channels_;
         device_channels = 2;
     }
@@ -47,7 +48,7 @@ public:
         return s;
     }
 
-    SinkStream* AcquireSinkStream(Host& host, u32 system_channels_, const std::string&, StreamType type) override {
+    SinkStream* AcquireSinkStream(Core::System& host, u32 system_channels_, const std::string&, StreamType type) override {
         std::scoped_lock lock{mutex};
         streams.push_back(std::make_unique<ArmPlaySinkStream>(host, type, system_channels_));
         auto* s = streams.back().get();
