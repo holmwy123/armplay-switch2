@@ -86,6 +86,9 @@
 #include "libretro.h"
 
 // common/device_power_state.cpp reads these on Android; Eden's own app sets them from Java.
+// Hokkaido calls this from Common::Android::Initialize (its Java side sets up FFmpeg); we have no Java side
+extern "C" int InitFFmpegOnLoad(void*) { return 0; }
+
 std::atomic<int> g_battery_percentage = {100};
 std::atomic<bool> g_is_charging = {true};
 std::atomic<bool> g_has_battery = {false};
