@@ -41,6 +41,9 @@ jobs:
           (cd bn && git ls-files | grep -i "prepare\|\.py$\|launch\|profile" | head -120) > out/bn-prepare-files.txt
           (cd bn && grep -rIn -i "Intent\|startActivity\|Service\b" --include=*.java . | grep -v third_party | grep -i "class\|Activity\|Service" | head -80) > out/bn-activities.txt
           (cd bn && ls dm 2>/dev/null; ls dm/third_party 2>/dev/null) > out/bn-dm.txt
+          for f in docs/frontends.md android/FRONTENDS.md docs/launcher.schema.json android/PORTING.md android/README.md android/NUP.md docs/players/how-it-works.md docs/players/performance.md docs/development.md docs/playing.md android/NOTICE.md; do [ -f bn/$f ] && head -700 bn/$f > out/bnd-$(echo $f | tr '/' '_'); done
+          (cd bn && ls android/app/src/main/java/* 2>/dev/null | head -5; find android/app/src/main -name "*.java" | head -80) > out/bn-java-files.txt
+          (cd bn && sed -n 1,400p android/app/src/main/cpp/nxlaunch.c) > out/bn-nxlaunch.c
           # what Hokkaido does with it
           (cd hk/src/android/banana 2>/dev/null && ls -la && cat UPSTREAM.txt 2>/dev/null) > out/hk-banana-ls.txt 2>&1
           (cd hk && find src/android/banana -type f | head -100; find src/android -type f \( -name "*Banana*" -o -name "*banana*" \) | head -60) > out/hk-banana-files.txt 2>&1
