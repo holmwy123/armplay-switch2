@@ -1,0 +1,55 @@
+name: Inspect Banana Native source (no build, no release)
+
+# Clones Banana Native and copies its layout, docs and key files to the branch "banana-out" so they can be read.
+on:
+  push:
+    branches: [ main ]
+    paths: [ '.github/workflows/inspect-banana.yml' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clone
+        run: |
+          git clone --depth 1 https://git.eden-emu.dev/Wick3dPhant0m/BananaNative.git bn || true
+          git clone --depth 1 https://github.com/pavelgajdo/Hokkaido hk || true
+      - name: Collect
+        run: |
+          set +e +o pipefail
+          mkdir -p out
+          (cd bn && git log -1 --format='%H %ci %s'; git branch -a; du -sh .; git ls-files | wc -l; ls) > out/bn-info.txt 2>&1
+          (cd bn && git ls-files | awk -F/ 'NF<=3' | sort) > out/bn-tree3.txt
+          (cd bn && git ls-files | sed 's|/[^/]*$||' | sort | uniq -c | sort -rn | head -120) > out/bn-dirs.txt
+          for f in README.md LICENSE LICENSE.txt COPYING NOTICE CONTRIBUTING.md AGENTS.md CHANGELOG.md; do [ -f bn/$f ] && head -500 bn/$f > out/bn-$f; done
+          ls bn/docs 2>/dev/null > out/bn-docs-ls.txt
+          for f in $(cd bn && ls docs/*.md 2>/dev/null | head -20); do head -300 bn/$f > out/bn-doc-$(basename $f); done
+          # Android app: manifest, build files, java/kotlin sources, native methods
+          (cd bn && find . -name AndroidManifest.xml -not -path "*/build/*") > out/bn-manifests.txt
+          for m in $(cat out/bn-manifests.txt | head -3); do cp bn/$m out/bn-manifest-$(echo $m | tr '/.' '__').xml; done
+          (cd bn && find . \( -name "*.java" -o -name "*.kt" \) -not -path "*/third_party/*" | xargs wc -l 2>/dev/null | sort -rn | head -80) > out/bn-java.txt
+          (cd bn && grep -rn "native " --include=*.java --include=*.kt . | grep -v third_party | head -150) > out/bn-native-methods.txt
+          (cd bn && grep -rIl "JNIEXPORT\|JNI_OnLoad" . | grep -v third_party | head -40) > out/bn-jni-files.txt
+          (cd bn && find . \( -name "CMakeLists.txt" -o -name "build.gradle*" -o -name "Makefile" -o -name "*.mk" -o -name "settings.gradle*" \) -not -path "*/third_party/*" | head -40) > out/bn-build-files.txt
+          for f in $(head -12 out/bn-build-files.txt); do mkdir -p out/bnb/$(dirname $f); cp bn/$f out/bnb/$f; done
+          # how a game is prepared and launched: scripts and entry points
+          (cd bn && git ls-files | grep -i "prepare\|\.py$\|launch\|profile" | head -120) > out/bn-prepare-files.txt
+          (cd bn && grep -rIn -i "Intent\|startActivity\|Service\b" --include=*.java . | grep -v third_party | grep -i "class\|Activity\|Service" | head -80) > out/bn-activities.txt
+          (cd bn && ls dm 2>/dev/null; ls dm/third_party 2>/dev/null) > out/bn-dm.txt
+          # what Hokkaido does with it
+          (cd hk/src/android/banana 2>/dev/null && ls -la && cat UPSTREAM.txt 2>/dev/null) > out/hk-banana-ls.txt 2>&1
+          (cd hk && find src/android/banana -type f | head -100; find src/android -type f \( -name "*Banana*" -o -name "*banana*" \) | head -60) > out/hk-banana-files.txt 2>&1
+          for f in $(cd hk && find src/android/banana -maxdepth 2 -type f \( -name "*.md" -o -name "*.txt" -o -name "*.gradle*" -o -name "*.kts" -o -name "*.cmake" -o -name "CMakeLists.txt" \) | head -15); do mkdir -p out/hkb/$(dirname $f); cp hk/$f out/hkb/$f; done
+      - name: Push result to branch banana-out
+        run: |
+          git config user.name "armplay-ci"; git config user.email "ci@armplay"
+          git checkout -q --orphan banana-out
+          git rm -rfq . >/dev/null 2>&1 || true
+          find . -maxdepth 1 ! -name .git ! -name out ! -name . -exec rm -rf {} +
+          cp -r out/* . && rm -rf out
+          git add -A && git commit -qm "Banana Native inspection output" && git push -f origin banana-out
