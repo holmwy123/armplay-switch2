@@ -1,0 +1,80 @@
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:6:import android.app.Service;
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:19: * background). A foreground service in the game's own process ranks the process with what the player perceives (adj 200), which the killer only ends when memory is
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:21: * for the whole process: the process ends with the game (GameActivity.endProcess), and the service with it.
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:23: * Not sticky, but Android can still deliver a start request after the process that sent it ended, in a new process with no game: there the service shows its
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:24: * notification (a start through startForegroundService must) and stops at once, without the host's log (Native is loaded only by a game's start).
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:25: * The notification says the game is kept; without the notification permission Android still runs the service, it only hides the notification.
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:27:public final class GameKeepAlive extends Service {
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:32:    /** The service runs in the foreground in this process (set once startForeground took it, cleared in onDestroy) */
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:37:    /** From GameActivity at each resume once the game runs: asks for the service unless it already runs. A refusal or a service that could not go to the
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:43:            c.startForegroundService(new Intent(c, GameKeepAlive.class).putExtra("title", title == null ? "" : title));
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:45:            Native.note("keep-alive service not started (asked again at the next return): " + e);
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:50:        NotificationManager nm = getSystemService(NotificationManager.class);
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:51:        // Low: no sound and no heads-up, but in the shade as a foreground service's notification must be (min is below what Android documents for one)
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:63:            note("keep-alive service refused by Android (asked again at the next return): " + e);
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:68:            Log.i(TAG, "no game in this process: the keep-alive service stops");
+./android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java:73:        if (!on) note("keep-alive service on: the game's process ranks as perceptible while it is in the background");
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:11:import android.content.Intent;
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:288:        try { startActivity(new Intent(action, Uri.parse("package:" + getPackageName()))); }
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:289:        catch (ActivityNotFoundException e) { startActivity(new Intent(Settings.ACTION_SETTINGS)); }
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:293:        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "nxnative readiness report").putExtra(Intent.EXTRA_TEXT, report);
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:294:        startActivity(Intent.createChooser(send, Tx.s(R.string.ready_share_the_readiness_report)));
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:298:        ClipboardManager cm = c.getSystemService(ClipboardManager.class);
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:309:        c.getSystemService(ActivityManager.class).getMemoryInfo(m);
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:394:        ActivityManager am = c.getSystemService(ActivityManager.class);
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:410:        UsageStatsManager us = c.getSystemService(UsageStatsManager.class);
+./android/app/src/main/java/dev/nxnative/android/GameCopy.java:42:        a.startActivityForResult(i, PICK_TREE);
+./android/app/src/main/java/dev/nxnative/android/GameCopy.java:52:    static boolean activityResult(MainActivity a, int request, Intent data) {
+./android/app/src/main/java/dev/nxnative/android/ShaderLibs.java:127:     * Whether the shader layer (LayerService, android/SHADERS.md "Shaders the library lacks") builds what an older library lacks while the game runs: the host copies only
+./android/app/src/main/java/dev/nxnative/android/ShaderLibs.java:371:     *  (Its phone "hang" of 2026-11-16 was Android freezing a plain started service: it runs as a foreground service now, LayerService) */
+./android/app/src/main/java/dev/nxnative/android/ShaderLibs.java:758:    /** The one line for the log when a dump lacks only what other listed versions have (PackService), as scripts/pack_android.py prints it */
+./android/app/src/main/java/dev/nxnative/android/LayerDir.java:13: * <code>DM_VK_LAYER_DIR</code> and the game's watcher and the packer's service work in. It belongs to the pack, so it stays between runs (a game with no shader library
+./android/app/src/main/java/dev/nxnative/android/PrepareText.java:77:     * could not be written) still gives its card a reason. Lines as PackService's Tail hands them over: trimmed, one at a time
+./android/app/src/main/java/dev/nxnative/android/PrepareText.java:93:    /** The job itself failed (an exception in the service): plain words, the exception in Details */
+./android/app/src/main/java/dev/nxnative/android/FrontendLaunch.java:22: * extras stay adb's (MainActivity.fromIntent).
+./android/app/src/main/java/dev/nxnative/android/FrontendLaunch.java:147:        startActivity(new Intent(this, GameActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+./android/app/src/main/java/dev/nxnative/android/FrontendLaunch.java:155:        Intent h = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+./android/app/src/main/java/dev/nxnative/android/FrontendLaunch.java:157:        startActivity(h);
+./android/app/src/main/java/dev/nxnative/android/AlbumExport.java:17:import java.util.concurrent.ExecutorService;
+./android/app/src/main/java/dev/nxnative/android/AlbumExport.java:32:    private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> { Thread t = new Thread(r, "nx-album"); t.setDaemon(true); return t; });
+./android/app/src/main/java/dev/nxnative/android/LayerPending.java:15:    /** The extras of the intent that starts LayerService (the packer's process, which has its own class for them) */
+./android/app/src/main/java/dev/nxnative/android/LayerPending.java:21:     * The marker LayerService keeps in the layer folder while it builds (made at its start, touched every {@link #BEAT_MS} by a thread of its own while the build runs, removed at
+./android/app/src/main/java/dev/nxnative/android/LayerPending.java:105:    /** What LayerService writes into the marker: "&lt;pid&gt;\t&lt;package&gt;", so a marker of a process that no longer exists is told from a build that runs */
+./android/app/src/main/java/dev/nxnative/android/LayerPending.java:119:     * Whether LayerService is building in this folder now: its marker was touched less than {@link #BUILDING_MS} ago, and, when the marker is this app's own (its package, its
+./android/app/src/main/java/dev/nxnative/android/Prefs.java:62:    /** The title ID of the game an activity runs (GameActivity's intent "title_id"), null for any other context: what the game's own settings are read for */
+./android/app/src/main/java/dev/nxnative/android/Prefs.java:65:        android.content.Intent i = ((android.app.Activity) c).getIntent();
+./android/app/src/main/java/dev/nxnative/android/Prefs.java:547:        android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+./android/app/src/main/java/dev/nxnative/android/SaveUi.java:124:            a.startActivityForResult(i, CREATE_EXPORT);
+./android/app/src/main/java/dev/nxnative/android/SaveUi.java:195:                        a.startActivityForResult(i, PICK_IMPORT_ZIP);
+./android/app/src/main/java/dev/nxnative/android/SaveUi.java:198:                        a.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK_IMPORT_DIR);
+./android/app/src/main/java/dev/nxnative/android/Updater.java:554:                    .setPositiveButton(Tx.s(R.string.common_open_settings), (d, w) -> a.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + a.getPackageName()))))
+./android/app/src/main/java/dev/nxnative/android/Updater.java:613:                    Intent confirm = Build.VERSION.SDK_INT >= 33 ? i.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class) : (Intent) i.getParcelableExtra(Intent.EXTRA_INTENT);
+./android/app/src/main/java/dev/nxnative/android/Updater.java:615:                    if (a != null && !gone(a)) a.startActivity(confirm);
+./android/app/src/main/java/dev/nxnative/android/Updater.java:616:                    else c.startActivity(confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+./android/app/src/main/java/dev/nxnative/android/Covers.java:121:        a.startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), PICK);
+./android/app/src/main/java/dev/nxnative/android/Covers.java:125:    static boolean activityResult(MainActivity a, int request, int result, Intent data) {
+./android/app/src/main/java/dev/nxnative/android/Covers.java:131:            a.startActivityForResult(new Intent(a, CropActivity.class).setData(u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+./android/app/src/main/java/dev/nxnative/android/NxApp.java:35:        android.app.UiModeManager m = c.getSystemService(android.app.UiModeManager.class);
+./android/app/src/main/java/dev/nxnative/android/ExitWatch.java:137:        ActivityManager am = c.getSystemService(ActivityManager.class);
+./android/app/src/main/java/dev/nxnative/android/ExitWatch.java:145:        ActivityManager am = c.getSystemService(ActivityManager.class);
+./android/app/src/main/java/dev/nxnative/android/CropActivity.java:4:import android.content.Intent;
+./android/app/src/main/java/dev/nxnative/android/CropActivity.java:50:        id = getIntent().getStringExtra(EXTRA_ID);
+./android/app/src/main/java/dev/nxnative/android/CropActivity.java:51:        Uri u = getIntent().getData();
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:15: * <code>built.tsv</code> are settled), shows "Building shaders (N)" while there are some, and starts {@link LayerService} (the packer's process: it has the Python tools) to build
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:19:    /** The service's class, by name: it is in every APK, but this file stays free of a build-time link to the packer's source set */
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:20:    static final String SERVICE = "dev.nxnative.android.LayerService";
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:27:    /** The game file and version the packer seeds the layer from at a first start with no library (LayerService.seed) */
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:29:    /** The kept library's folder (a sample kept it: ShaderLibs.kept) the service's builds leave the verification of to verify runs, and whether this run is one (shader_layer.py --kept, --verify) */
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:90:    /** Why a background job with no game in front waits (a low battery), null when it may run: the launcher's line and LayerService's own look at a sampled check use the same rule */
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:106:     * file before the game asks for them, so they are built while its title loads. Nothing happens when the profile has no list or the layer was seeded already (LayerService)
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:112:            ctx.startService(new Intent().setComponent(new ComponentName(ctx, SERVICE)).putExtra(LayerPending.EXTRA_GAME, titleId).putExtra(LayerPending.EXTRA_ROOT, root.getPath())
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:148:        android.os.PowerManager pm = c.getSystemService(android.os.PowerManager.class);
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:160:        android.os.PowerManager pm = c.getSystemService(android.os.PowerManager.class);
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:167:        android.os.BatteryManager bm = c.getSystemService(android.os.BatteryManager.class);
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:172:    /** Why a build waits now when the watcher allows a warm phone (warmOk) or not (LayerService's own look: the watcher decided), null when it may run */
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:231:                    ctx.startService(new Intent().setComponent(new ComponentName(ctx, SERVICE)).putExtra(LayerPending.EXTRA_GAME, titleId).putExtra(LayerPending.EXTRA_ROOT, root.getPath())
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:235:                } catch (RuntimeException e) {   // no service (a build without the packer), or the system refuses it: the list stays, the game goes on
+./android/app/src/main/java/dev/nxnative/android/LayerWatch.java:245:                ctx.startService(new Intent().setComponent(new ComponentName(ctx, SERVICE)).putExtra(LayerPending.EXTRA_GAME, titleId).putExtra(LayerPending.EXTRA_ROOT, root.getPath())
+./android/app/src/main/java/dev/nxnative/android/SidePanel.java:685:    /** The running game's title ID (GameActivity's intent): the panel's settings are that game's own */
+./android/app/src/main/java/dev/nxnative/android/Overlay.java:32:import java.util.concurrent.ExecutorService;
+./android/app/src/main/java/dev/nxnative/android/Overlay.java:104:    private static ExecutorService memThread;

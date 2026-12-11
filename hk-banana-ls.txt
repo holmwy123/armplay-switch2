@@ -1,0 +1,16 @@
+total 64
+drwxr-xr-x 5 runner runner  4096 Dec 11 01:25 .
+drwxr-xr-x 5 runner runner  4096 Dec 11 01:25 ..
+-rw-r--r-- 1 runner runner   439 Dec 11 01:25 UPSTREAM.txt
+-rw-r--r-- 1 runner runner  6724 Dec 11 01:25 build.gradle.kts
+-rw-r--r-- 1 runner runner 26570 Dec 11 01:25 buildconfig.txt
+-rw-r--r-- 1 runner runner   145 Dec 11 01:25 consumer-rules.pro
+drwxr-xr-x 2 runner runner  4096 Dec 11 01:25 patches
+drwxr-xr-x 3 runner runner  4096 Dec 11 01:25 src
+drwxr-xr-x 5 runner runner  4096 Dec 11 01:25 upstream
+# The Banana Native release this module embeds (tools/android/sync_bananative.sh writes this file).
+repo = https://git.eden-emu.dev/Wick3dPhant0m/BananaNative
+tag = v0.3.55-preview
+commit = 98a9d0b419b640292b6bf050d9ee3538c33f3b35
+apk_url = https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/download/v0.3.55-preview/banana-native-v0.3.55-preview.apk
+apk_sha256 = 2a80095256c597b01d1576a45a6d5d8e5adcf917e3e556f79705ab3d25253757

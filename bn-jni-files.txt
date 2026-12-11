@@ -1,0 +1,7 @@
+./dm/host/android/jni_android.c
+./android/app/src/main/cpp/nxpack_decoder.c
+./android/app/src/main/cpp/nxlaunch.c
+./android/PORTING.md
+./android/README.md
+./android/host/libnxhost.map
+./android/ondevice/dm_pack.c

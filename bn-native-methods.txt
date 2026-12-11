@@ -1,0 +1,106 @@
+./android/app/src/main/java/dev/nxnative/android/LinkPlayConfig.java:58:    /** Match the native module's address scopes, including its localhost spelling. Tailscale needs internet mode. */
+./android/app/src/main/java/dev/nxnative/android/Profile.java:48:    String variants = "";   // game.tsv variant rows (build.gradle variantsOf): "<name>=<label>", ',' between them; a native 4:3 mod is "43=4:3" (Game settings › Aspect ratio)
+./android/app/src/main/java/dev/nxnative/android/Profile.java:68:    /** The variant whose label is w:h (a native aspect mod: "43" for "4:3"), or null when the profile has none */
+./android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:293:        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "nxnative readiness report").putExtra(Intent.EXTRA_TEXT, report);
+./android/app/src/main/java/dev/nxnative/android/DrsSlider.java:13: * The dynamic resolution as a slider: the lowest render size from 30 % (left) to Off (right, the native size), in Prefs.DRS's steps (index 0 Off .. the last, 20 %).
+./android/app/src/main/java/dev/nxnative/android/DrsSlider.java:20:    /** The title with the range appended: "Dynamic resolution: 40% to 100%", "Dynamic resolution: Off (native size)" */
+./android/app/src/main/java/dev/nxnative/android/Prefs.java:674:    /** Game settings › Fast FP16 shader math (TU_DEBUG=fp16, FD_MESA_DEBUG=fp16: Mesa reads them, the host reads no DM_ switch): native 16-bit half-precision ALU instructions on Turnip. Off by default */
+./android/app/src/main/java/dev/nxnative/android/Prefs.java:815:    /** Game settings › Aspect ratio, for a game whose profile has a variant labelled w:h (Profile.aspectVariant; a native 4:3 mod): the label chosen ("4:3"), null = as
+./android/app/src/main/java/dev/nxnative/android/SaveStore.java:60:    private static final String HEAD = "# nxnative save backup 1";
+./android/app/src/main/java/dev/nxnative/android/PackCheck.java:143:                // The profile's variants of this module (game.tsv variant rows: a native 4:3 mod), rewritten into <pack>/<variant>/ and keyed "<module key> variant=<name>"
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:692:                ? (shown ? "[nxlaunch] aspect ratio: %1$s native variant not made for this game build (<pack>/%2$s/ has no module), Screen shape at %1$s"
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:693:                         : "[nxlaunch] aspect ratio: %1$s native variant not made for this game build (<pack>/%2$s/ has no module), 16:9 as shipped")
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:694:                : (shown ? "[nxlaunch] aspect ratio: %1$s native variant missing (<pack>/%2$s/), Screen shape at %1$s"
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:695:                         : "[nxlaunch] aspect ratio: %1$s native variant missing (<pack>/%2$s/), 16:9 as shipped");
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:762:            shapeNote = ("[nxlaunch] aspect ratio: screen shape (native variant " + variant + "), window " + b.width() + "x" + b.height() + (orientationFixed() ? " (landscape)" : "") + (shape == null ? ": 16:9 or wider, as shipped" : " -> " + shape));
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:958:    /** Make a package's raw control data available to the native save services, when supplied. */
+./android/app/src/main/java/dev/nxnative/android/GameActivity.java:1250:            Native.note("nxnative " + BuildConfig.VERSION_NAME + " (" + BuildConfig.NX_COMMIT + ")" + BuildKind.logNote(Prefs.buildKind()) + ", host libnxhost_" + id + ".so; " + name + " " + id + " version " + pack.version);
+./android/app/src/main/java/dev/nxnative/android/Native.java:36:    static native int start(String[] args, String[] env, String[] envLog, String logPath, String cwd);
+./android/app/src/main/java/dev/nxnative/android/Native.java:52:    static native void note(String line);
+./android/app/src/main/java/dev/nxnative/android/Native.java:55:    static native void setSurface(Surface surface);
+./android/app/src/main/java/dev/nxnative/android/Native.java:58:    static native boolean hasInput();
+./android/app/src/main/java/dev/nxnative/android/Native.java:61:    static native int deviceAdded(int device, String name, boolean labelled);
+./android/app/src/main/java/dev/nxnative/android/Native.java:63:    static native void deviceRemoved(int device);
+./android/app/src/main/java/dev/nxnative/android/Native.java:66:    static native boolean key(int device, int keyCode, boolean down);
+./android/app/src/main/java/dev/nxnative/android/Native.java:69:    static native boolean axes(int device, int[] axes, float[] values);
+./android/app/src/main/java/dev/nxnative/android/Native.java:72:    static native void touch(int action, int pointer, float x, float y);
+./android/app/src/main/java/dev/nxnative/android/Native.java:75:    static native void touchLayout(float viewW, float viewH, float picX, float picY, float picW, float picH);
+./android/app/src/main/java/dev/nxnative/android/Native.java:77:    static native void touchControlsEnable(boolean on);
+./android/app/src/main/java/dev/nxnative/android/Native.java:81:    static native int touchControlsSet(float[] controls);
+./android/app/src/main/java/dev/nxnative/android/Native.java:84:    static native void touchControlsState(long[] pressed, float[] stick);
+./android/app/src/main/java/dev/nxnative/android/Native.java:87:    static native boolean padMotion(int device, float ax, float ay, float az, float gx, float gy, float gz);
+./android/app/src/main/java/dev/nxnative/android/Native.java:89:    static native boolean motionStart();
+./android/app/src/main/java/dev/nxnative/android/Native.java:91:    static native void motionStop();
+./android/app/src/main/java/dev/nxnative/android/Native.java:94:    static native void motionSens(float factor);
+./android/app/src/main/java/dev/nxnative/android/Native.java:97:    static native void motionRotation(int rotation);
+./android/app/src/main/java/dev/nxnative/android/Native.java:100:    static native void lifecycle(int event);
+./android/app/src/main/java/dev/nxnative/android/Native.java:103:    static native int paused();
+./android/app/src/main/java/dev/nxnative/android/Native.java:105:    static native void audioInterrupt(boolean on);
+./android/app/src/main/java/dev/nxnative/android/Native.java:107:    static native void audioRouteChanged();
+./android/app/src/main/java/dev/nxnative/android/Native.java:109:    static native int amiiboState();
+./android/app/src/main/java/dev/nxnative/android/Native.java:110:    static native int amiiboScan(byte[] tag);
+./android/app/src/main/java/dev/nxnative/android/Native.java:111:    static native void amiiboRemove();
+./android/app/src/main/java/dev/nxnative/android/Native.java:113:    static native void audioVolume(float gain);
+./android/app/src/main/java/dev/nxnative/android/Native.java:117:    static native boolean fps(float[] out);
+./android/app/src/main/java/dev/nxnative/android/Native.java:120:    static native boolean displayRate(float[] out);
+./android/app/src/main/java/dev/nxnative/android/Native.java:122:    static native void displayRevote();
+./android/app/src/main/java/dev/nxnative/android/Native.java:126:    static native boolean overlaySet(int slot, java.nio.ByteBuffer px, int w, int h, int stride);
+./android/app/src/main/java/dev/nxnative/android/Native.java:129:    static native int overlayState();
+./android/app/src/main/java/dev/nxnative/android/Native.java:132:    static native void frameGenSet(boolean on, int multiplier, int targetRate, int flowPct);
+./android/app/src/main/java/dev/nxnative/android/Native.java:134:    static native void frameGenQuality(boolean quality);
+./android/app/src/main/java/dev/nxnative/android/Native.java:137:    static native void frameGenEngine(boolean nativeFg);
+./android/app/src/main/java/dev/nxnative/android/Native.java:140:    static native String frameGenStatus();
+./android/app/src/main/java/dev/nxnative/android/Native.java:143:    static native void picturePlace(float x, float y);
+./android/app/src/main/java/dev/nxnative/android/Native.java:146:    static native void fpsCapSet(int fps);
+./android/app/src/main/java/dev/nxnative/android/Native.java:150:    static native String fpsCapStatus();
+./android/app/src/main/java/dev/nxnative/android/Native.java:154:    static native String readiness(String[] env);
+./android/app/src/main/java/dev/nxnative/android/Native.java:157:    static native int openLog(String logPath);
+./android/app/src/main/java/dev/nxnative/android/Native.java:160:    static native boolean hasSelftest();
+./android/app/src/main/java/dev/nxnative/android/Native.java:163:    static native int selftest(Surface surface, int frames);
+./android/app/src/main/java/dev/nxnative/android/Native.java:165:    static native void selftestEnv(String[] env);
+./android/app/src/main/java/dev/nxnative/android/Native.java:168:    static native int devicePlayer(int device);
+./android/app/src/main/java/dev/nxnative/android/Native.java:171:    static native int deviceFirst(int device, String name);
+./android/app/src/main/java/dev/nxnative/android/Native.java:174:    static native byte[] ctrlState();
+./android/app/src/main/java/dev/nxnative/android/Native.java:177:    static native void ctrlButton(int what);
+./android/app/src/main/java/dev/nxnative/android/Native.java:180:    static native boolean setRumbleListener(Object listener);
+./android/app/src/main/java/dev/nxnative/android/Native.java:183:    static native void rumbleRoute(int player, boolean on);
+./android/app/src/main/java/dev/nxnative/android/Native.java:186:    static native int pinThreads();
+./android/app/src/main/java/dev/nxnative/android/Native.java:188:    static native void fpsLimitSet(int fps);
+./android/app/src/main/java/dev/nxnative/android/Native.java:190:    static native void decoupleSet(boolean on);
+./android/app/src/main/java/dev/nxnative/android/Native.java:192:    static native void hold60Set(boolean on);
+./android/app/src/main/java/dev/nxnative/android/Native.java:195:    static native int cheatSet(String key, boolean on);
+./android/app/src/main/java/dev/nxnative/android/Native.java:198:    static native boolean graphicsModeSet(int scale, int opmode);
+./android/app/src/main/java/dev/nxnative/android/Native.java:201:    static native boolean graphicsStateSet(int scale, int opmode, int width, int height);
+./android/app/src/main/java/dev/nxnative/android/Native.java:207:    static native boolean renderSet(int outh, int pct, int quality);
+./android/app/src/main/java/dev/nxnative/android/Native.java:208:    /** Donkey Kong Bananza's dynamic resolution range while it runs, % of the window (probe.c nxhost_drs_set); 100, 100 = off (the native size) */
+./android/app/src/main/java/dev/nxnative/android/Native.java:209:    static native void drsSet(int minPct, int maxPct);
+./android/app/src/main/java/dev/nxnative/android/Native.java:211:    static native int ndsrStatus();
+./android/app/src/main/java/dev/nxnative/android/Native.java:213:    static native String skipStatus();
+./android/app/src/main/java/dev/nxnative/android/Native.java:215:    static native String prepareStatus();
+./android/app/src/main/java/dev/nxnative/android/Native.java:217:    static native void prepareSkip();
+./android/app/src/main/java/dev/nxnative/android/MainActivity.java:2724:        send.putExtra(Intent.EXTRA_SUBJECT, "nxnative log " + log.getName());
+./android/app/src/main/java/dev/nxnative/android/VariantState.java:11: * Whether a pack holds a game's native variant (a game.tsv {@code variant} row: Pokopia's and Fire Emblem Fortune's Weave's native 4:3), read from the pack's own files,
+./android/app/src/main/java/dev/nxnative/android/SelftestActivity.java:53:        Native.note("graphics selftest: nxnative " + BuildConfig.VERSION_NAME + " (" + BuildConfig.NX_COMMIT + ")" + BuildKind.logNote(Prefs.buildKind()) + "; device " + Build.MANUFACTURER + " " + Build.MODEL
+./android/app/src/main/java/dev/nxnative/android/GameSettings.java:409:        if (!aspects(prof).isEmpty())   // a profile with a native aspect mod (game.tsv variant rows labelled w:h)
+./android/app/src/main/java/dev/nxnative/android/GameSettings.java:1241:    /** A game code update (the job's rewrite step) is waiting, running or paused for this game's card: it brings the pack's native variant, so "Prepare again" would not be the answer */
+./android/app/src/main/java/dev/nxnative/android/GameSettings.java:1250:     * The Aspect ratio row's line about the pack's native variant (VariantState, which the start asks too, so the row and the start agree). Nothing is cleared or changed: the choice
+./android/app/src/main/java/dev/nxnative/android/GameSettings.java:1291:    /** Aspect ratio: as shipped, or a native aspect mod (the pack holds both, so it takes effect at the next start without Prepare); 4:3 shows the picture at 4:3, filling a
+./android/app/src/main/java/dev/nxnative/android/AspectHint.java:17:        /** the window is of a native variant's shape and the pack has it: {@link Result#label} */
+./android/app/src/main/java/dev/nxnative/android/AspectHint.java:19:        /** the window is of a native variant's shape, the pack does not have it yet: it fits once the pack is updated */
+./android/app/src/main/java/dev/nxnative/android/AspectHint.java:29:        /** The stored Aspect ratio choice this advice points at (Prefs.aspect): null = 16:9 as shipped. NATIVE_SOON points at the native choice too */
+./android/app/src/main/java/dev/nxnative/android/AspectHint.java:56:     * What suits a window of widthPx x heightPx: the native variant of the window's own shape when the pack has it (or will), else Screen shape when the game follows the window's
+./android/app/src/main/java/dev/nxnative/android/AspectHint.java:67:            if (s == VariantState.State.MISSING) return new Result(Kind.NATIVE_SOON, label);   // not Screen shape instead: the native mode is the one made for this shape
+./android/app/src/main/java/dev/nxnative/android/PickedNup.java:143:     * A descriptor for the host or the packer in this process, kept open for the process's life (detached: the native side owns it; the host duplicates it per image,
+./android/app/src/jvmtest/java/dev/nxnative/android/AdvRedactJvmTest.java:106:        // the native echo of the host's environment ([nxlaunch] env ...): the same rule; launcher-set keys keep their names, the player's unknown keys do not
+./android/app/src/jvmtest/java/dev/nxnative/android/VariantStateJvmTest.java:10:/** VariantState (whether a pack holds a game's native variant) and the env a start gives; prints "ok" */
+./android/app/src/jvmtest/java/dev/nxnative/android/ScreenShapeJvmTest.java:33:        // A native variant that lays out tall shapes (tall) and one that lays out wide shapes (wide, a variant labelled wider than 16:9)
+./android/app/src/jvmtest/java/dev/nxnative/android/LauncherJvmTest.java:742:        write(orphan, "# nxnative save backup 1\n");
+./android/app/src/ondevice/java/dev/nxnative/android/PackDecoderService.java:30:/** Hosts one game's streaming decoder in its own address space. The native worker waits for the first request. */
+./android/app/src/ondevice/java/dev/nxnative/android/PackDecoderService.java:73:    private static native void serve0(byte[] title, byte[] modules, byte[] log, int socket);
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:24: * What runs a step's tool: the native engine (PackNative, libnxpack.so: the embedded CPython running the repository's tools, which load the translator and SPIRV-Tools from the APK through ctypes)
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:44:    /** The tools' environment as the service set it: the native engine passes it with each run (Python reads the process environment only once, at its start) */
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:73:    /** Environment the tools read, set before a run: in ENV (the native engine's runs) and in the process (Os.setenv: native code's getenv) */
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:85: * The Java ↔ native seam (libnxpack.so with libpython3.14.so, loaded in the :pack process only, never with libnxhost.so; android/ondevice/dm_pack.h). Contract:
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:113:    static native int init0(String pythonHome);
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:115:    static native int run0(String tool, String[] args, String[] env, String logPath);
+./android/app/src/ondevice/java/dev/nxnative/android/PackEngine.java:117:    static native int interrupt0();

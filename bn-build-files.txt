@@ -1,0 +1,14 @@
+./linux/host/CMakeLists.txt
+./dm/gfx/tex/tests/Makefile
+./dm/gfx/tests/Makefile
+./dm/gfx/metal/Makefile
+./dm/mac/min_os.mk
+./dm/host/online_deps.mk
+./dm/host/tests/Makefile
+./dm/host/Makefile
+./dm/sanitizers/sanitizers.mk
+./dm/sanitizers/coverage.mk
+./android/app/settings.gradle
+./android/app/src/main/cpp/CMakeLists.txt
+./android/app/build.gradle
+./android/host/CMakeLists.txt
